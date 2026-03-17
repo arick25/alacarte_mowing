@@ -3,32 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Brand</title>
+    <title>Alacarte Mowing & More</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Autoplay audio (muted start + fade-in) -->
+    <audio id="theme" autoplay muted>
+        <source src="jingle.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        window.addEventListener("load", () => {
+            const audio = document.getElementById("theme");
+            audio.volume = 0;
+            audio.muted = false;
+
+            let v = 0;
+            const fade = setInterval(() => {
+                if (v >= 1) {
+                    clearInterval(fade);
+                } else {
+                    v += 0.02;
+                    audio.volume = v;
+                }
+            }, 200);
+        });
+    </script>
 </head>
+
 <body>
 
     <header>
-        <img src="logo.jpeg" alt="Logo" class="logo">
-        <h1>Welcome to Your Brand</h1>
-        <p class="tagline">Quality. Style. Identity.</p>
+        <img src="logo.jpeg" class="logo" alt="Alacarte Logo">
+        <h1>Alacarte Mowing & More</h1>
+        <p class="slogan">"Where there's always more!"</p>
     </header>
 
-    <section class="content">
-        <h2>Our Sound</h2>
-        <audio controls>
-            <source src="jingle.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+    <section class="contact">
+        <h2>Call Us Today</h2>
+        <p><strong>Stan Alacarte:</strong> <a href="tel:5802317924">580‑231‑7924</a></p>
+    </section>
 
-        <h2>About Us</h2>
-        <p>
-            This is your space to introduce the brand, the vibe, the mission — whatever you want people to feel the moment they land here.
-        </p>
+    <section class="services">
+        <h2>Professional Lawn Care Services</h2>
+        <ul>
+            <li>Full-service mowing</li>
+            <li>Edging & trimming</li>
+            <li>Leaf cleanup</li>
+            <li>Yard debris removal</li>
+            <li>Seasonal maintenance</li>
+        </ul>
+    </section>
+
+    <section class="testimonials">
+        <h2>What Our Customers Say</h2>
+
+        <div class="review">
+            <p>"Fast, reliable, and my yard has never looked better."</p>
+            <span>- Mark R.</span>
+        </div>
+
+        <div class="review">
+            <p>"Affordable and professional. Highly recommend Alacarte!"</p>
+            <span>- Jessica T.</span>
+        </div>
     </section>
 
     <footer>
-        <p>© 2026 Your Brand. All rights reserved.</p>
+        <p>Based in Enid, Oklahoma</p>
+        <p>© 2026 Alacarte Mowing & More</p>
     </footer>
 
 </body>
